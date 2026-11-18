@@ -32,7 +32,7 @@ export function Navbar() {
       {/* Sample Preview Banner */}
       {isPreviewMode && (
         <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="min-w-0 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center px-1.5 py-0.5 rounded font-semibold text-[10px] bg-amber-200 text-amber-900 uppercase tracking-wide">
               Sample Preview
             </span>

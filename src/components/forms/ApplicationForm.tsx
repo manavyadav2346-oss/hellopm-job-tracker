@@ -50,7 +50,7 @@ export function ApplicationForm({
   const [company, setCompany] = useState(capturedData?.company || initialData?.company || "");
   const [role, setRole] = useState(capturedData?.role || initialData?.role || "");
   const [applicationDate, setApplicationDate] = useState(
-    capturedData?.application_date || initialData?.application_date || today
+    capturedData ? (capturedData.application_date || "") : (initialData?.application_date || today)
   );
   const [stage, setStage] = useState<ApplicationStage>(
     capturedData?.stage || initialData?.stage || "Applied"
@@ -274,6 +274,8 @@ export function ApplicationForm({
               className="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
             />
           </div>
+
+          {capturedData && !capturedData.application_date && <p role="status" className="text-xs text-amber-800 sm:col-span-2">No full application date was found in the pasted text. Choose the actual date above; the email received date may be different.</p>}
 
           {/* Source */}
           <div>

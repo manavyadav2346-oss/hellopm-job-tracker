@@ -66,7 +66,7 @@ export default function NewApplicationPage() {
       </div>
       <PasteCapture onCapture={details => { void handleCapture(details); }} />
       {captured && <div role="status" className="rounded-lg border border-indigo-100 p-3 text-xs text-stone-700 space-y-2">
-        <p><strong>Draft filled — please review.</strong> {captured.application.company && captured.application.role ? "Company and role were recognised." : "Some details could not be recognised; enter the missing fields below."} Check the date, source and stage. Only explicitly labelled application dates are extracted; otherwise the form starts with today.</p>
+        <p><strong>Draft filled — please review.</strong> {captured.application.company && captured.application.role ? "Company and role were recognised." : "Some details could not be recognised; enter the missing fields below."} Check the date, source and stage. Only explicit full application dates are extracted. If none is found, choose the date before saving.</p>
         <p>The original text is included in Application Notes. Nothing has been saved yet.</p>
         {captured.suggestedAction && <p>Possible next action: <strong>{captured.suggestedAction.title}</strong> ({captured.suggestedAction.dueDate}). Tick “Set a next action” below to review and include it.</p>}
         {reviewError && <p className="text-amber-800">{reviewError}</p>}

@@ -23,7 +23,7 @@ export default function RootLayout({
             <Navbar />
             <div className="flex-1 flex w-full">
               <Sidebar />
-              <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+              <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
                 {children}
               </main>
             </div>

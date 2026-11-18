@@ -72,16 +72,16 @@ export function InteractionTimeline({ interactions }: InteractionTimelineProps) 
                     {item.type}
                   </span>
                   <span className="text-[11px] text-stone-400">
-                    {formatLocalDate(item.interaction_date, { includeRelative: true })}
+                    {formatLocalDate(item.interaction_date, { includeRelative: false })}
                   </span>
                 </div>
 
-                <p className="font-medium text-stone-900 leading-snug">
+                <p className="font-medium text-stone-900 break-words leading-snug">
                   {item.summary}
                 </p>
 
                 {item.details && (
-                  <p className="text-stone-600 whitespace-pre-line text-xs pt-1 border-t border-stone-200/50 mt-1.5 leading-relaxed">
+                  <p className="text-stone-600 break-words whitespace-pre-line text-xs pt-1 border-t border-stone-200/50 mt-1.5 leading-relaxed">
                     {item.details}
                   </p>
                 )}
