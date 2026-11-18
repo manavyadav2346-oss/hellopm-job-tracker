@@ -172,7 +172,7 @@ export function ApplicationForm({
       stage,
       communication_state: communicationState,
       source,
-      source_details: source === "Other" ? sourceDetails.trim() : undefined,
+      source_details: (source === "Other" || source === "Job Board") ? sourceDetails.trim() : undefined,
       job_url: jobUrl.trim() || undefined,
       contact_name: contactName.trim() || undefined,
       contact_channel: contactChannel.trim() || undefined,

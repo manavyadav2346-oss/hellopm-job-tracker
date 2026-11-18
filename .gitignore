@@ -24,3 +24,6 @@
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private research evidence
+/.research-private/
