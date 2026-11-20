@@ -89,7 +89,7 @@ export function AddInteractionModal({
       isOpen={isOpen}
       onClose={onClose}
       title="Add an update"
-      description="Record something that already happened, such as a recruiter email or a completed interview. This saves a dated note; it does not send messages or create reminders."
+      description="Add a note to this existing application. For a different job, use Add application; to correct company or role details, use Edit."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
@@ -99,6 +99,7 @@ export function AddInteractionModal({
           </div>
         )}
 
+        <p className="rounded-lg bg-indigo-50 p-3 text-sm text-indigo-900">Write one line about what happened, check the date, then save. The other fields can stay as they are.</p>
         <PasteCapture compact onCapture={captured => {
           if ((summary.trim() || details.trim()) && !window.confirm("Replace the current summary and notes with this message?")) return;
           setSummary(captured.summary);
@@ -106,14 +107,14 @@ export function AddInteractionModal({
           setType(captured.interactionType);
           setError(null);
         }} />
-        <p className="text-xs text-stone-500">Review the summary, date and reply status before saving. Pasted text does not change the application stage.</p>
+        <p className="text-xs text-stone-500">You can paste a message instead of typing. Check the suggested text before saving; the application stage stays unchanged.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label
               htmlFor="int-date"
               className="block text-xs font-medium text-stone-700 mb-1"
             >
-              Date <span className="text-rose-500">*</span>
+              When did it happen? <span className="text-rose-500">*</span>
             </label>
             <input
               id="int-date"
@@ -131,7 +132,7 @@ export function AddInteractionModal({
               htmlFor="int-type"
               className="block text-xs font-medium text-stone-700 mb-1"
             >
-              What happened?
+              Update type (optional)
             </label>
             <select
               id="int-type"
@@ -153,7 +154,7 @@ export function AddInteractionModal({
             htmlFor="int-summary"
             className="block text-xs font-medium text-stone-700 mb-1"
           >
-            Summary <span className="text-rose-500">*</span>
+            What happened? <span className="text-rose-500">*</span>
           </label>
           <input
             id="int-summary"
@@ -161,7 +162,7 @@ export function AddInteractionModal({
             required
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
-            placeholder="e.g. Phone screen with hiring manager completed"
+            placeholder="e.g. Recruiter sent me a take-home assignment"
             className="w-full px-3 py-2 text-sm rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
           />
         </div>
@@ -188,7 +189,7 @@ export function AddInteractionModal({
             htmlFor="int-comm-state"
             className="block text-xs font-medium text-stone-700 mb-1"
           >
-            Latest reply status
+            Change reply status (optional)
           </label>
           <select
             id="int-comm-state"
@@ -203,7 +204,7 @@ export function AddInteractionModal({
           </select>
         </div>
 
-        <p className="text-xs text-stone-500">Need to follow up later? Save this update, then set a Next action on the application. Received a rejection? Cancel and choose Mark rejected.</p>
+        <p className="text-xs text-stone-500">Saving adds this note to the application history. It does not send a message or create a reminder. For a future task, save first, then set a Next action. For a confirmed rejection, cancel and choose Mark rejected.</p>
         <div className="flex items-center justify-end gap-2 pt-3 border-t border-stone-100">
           <button
             type="button"
