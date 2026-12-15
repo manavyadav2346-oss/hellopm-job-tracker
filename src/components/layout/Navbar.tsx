@@ -22,6 +22,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
+    { href: "/progress", label: "My progress", icon: CheckSquare },
     { href: "/", label: "Needs attention", icon: CheckSquare },
     { href: "/applications", label: "Applications", icon: Briefcase },
     { href: "/applications/new", label: "Add application", icon: PlusCircle },
