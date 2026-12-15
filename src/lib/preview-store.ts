@@ -30,6 +30,10 @@ class PreviewStore {
     this.initialized = true;
   }
 
+  public getActions(): NextAction[] {
+    return this.actions.map(action => ({ ...action }));
+  }
+
   public getApplications(): Application[] {
     return this.applications.map((app) => {
       // Find active pending action if any

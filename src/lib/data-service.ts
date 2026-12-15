@@ -13,6 +13,23 @@ import { validateApplicationDate } from "./product-validation";
 import { getDueCategory, getTodayLocalDateString } from "./dates";
 
 export class DataService {
+  public static async getProgressData(userId?: string): Promise<{ applications: Application[]; actions: NextAction[] }> {
+    if (this.isPreviewMode()) return { applications: previewStore.getApplications(), actions: previewStore.getActions() };
+    const client = getSupabaseClient();
+    if (!client || !userId) throw new Error("Please sign in to view your progress.");
+    const readAll = async (table: string) => {
+      const rows: any[] = [];
+      for (let offset = 0; ; offset += 500) {
+        const { data, error } = await client.from(table).select("*").eq("user_id", userId).order("id").range(offset, offset + 499);
+        if (error) throw new Error("Progress could not be loaded. Please try again.");
+        rows.push(...(data || []));
+        if (!data || data.length < 500) return rows;
+      }
+    };
+    const [applications, actions] = await Promise.all([readAll("applications"), readAll("next_actions")]);
+    return { applications, actions };
+  }
+
   private static usePreviewModeOverride: boolean | null = null;
 
   public static isPreviewMode(): boolean {

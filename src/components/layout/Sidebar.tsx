@@ -7,6 +7,7 @@ import { useApp } from "@/context/AppContext";
 import { DataService } from "@/lib/data-service";
 import {
   CheckSquare,
+  BarChart3,
   Briefcase,
   PlusCircle,
   Database,
@@ -53,6 +54,7 @@ export function Sidebar() {
   }, [isPreviewMode, pathname, user?.id]);
 
   const navItems = [
+    { href: "/progress", label: "My progress", icon: BarChart3, badge: undefined, badgeColor: "" },
     {
       href: "/",
       label: "Needs attention",
