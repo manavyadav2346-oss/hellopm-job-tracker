@@ -25,6 +25,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [isPreviewMode, setIsPreviewModeState] = useState<boolean>(true);
   const [isConfigured, setIsConfigured] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [openingSlow, setOpeningSlow] = useState(false);
 
   useEffect(() => {
     const configured = isSupabaseConfigured();
@@ -39,8 +40,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         // Ignore a stale session lookup after a newer auth event.
         let authEventReceived = false;
         let disposed = false;
+        const openingTimer = window.setTimeout(() => {
+          if (!disposed) setOpeningSlow(true);
+        }, 12000);
         supabase.auth.getSession().then(({ data: { session } }) => {
           if (disposed || authEventReceived) return;
+          window.clearTimeout(openingTimer);
+          setOpeningSlow(false);
           setUser(session?.user || null);
           if (session?.user) {
             DataService.setPreviewMode(false);
@@ -52,6 +58,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setIsLoading(false);
         }).catch(() => {
           if (disposed || authEventReceived) return;
+          window.clearTimeout(openingTimer);
+          setOpeningSlow(false);
           setUser(null);
           DataService.setPreviewMode(true);
           setIsPreviewModeState(true);
@@ -64,6 +72,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         } = supabase.auth.onAuthStateChange((event, session) => {
           authEventReceived = true;
           if (disposed) return;
+          window.clearTimeout(openingTimer);
+          setOpeningSlow(false);
           setUser(session?.user || null);
           if (shouldExitPreview(event, Boolean(session?.user))) {
             DataService.setPreviewMode(false);
@@ -75,7 +85,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setIsLoading(false);
         });
 
-        return () => { disposed = true; subscription.unsubscribe(); };
+        return () => { disposed = true; window.clearTimeout(openingTimer); subscription.unsubscribe(); };
       }
     }
 
@@ -121,7 +131,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         resetPreviewData: handleResetPreviewData,
       }}
     >
-        {isLoading ? <div className="p-8 text-sm text-stone-600" role="status">Opening Job Tracker…</div> : <React.Fragment key={`${isPreviewMode ? "sample" : "account"}:${user?.id || "guest"}`}>{children}</React.Fragment>}
+        {isLoading ? <div className="max-w-md mx-auto p-8 space-y-4 text-stone-700" role="status">
+          <h1 className="text-xl font-semibold">{openingSlow ? "Your account is taking longer to open" : "Opening Job Tracker…"}</h1>
+          {openingSlow && <>
+            <p>Check your connection and try again. The account service may be temporarily unavailable. Your saved applications have not been deleted.</p>
+            <button type="button" onClick={() => window.location.reload()} className="rounded-lg bg-indigo-600 px-4 py-3 text-white font-medium">Try opening again</button>
+          </>}
+        </div> : <React.Fragment key={`${isPreviewMode ? "sample" : "account"}:${user?.id || "guest"}`}>{children}</React.Fragment>}
     </AppContext.Provider>
   );
 }

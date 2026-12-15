@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { accountErrorMessage } from "@/lib/account-errors";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/context/AppContext";
@@ -32,19 +33,20 @@ export default function AuthPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading) return;
     setError(null);
     setSuccessMessage(null);
 
     if (!isConfigured) {
       setError(
-        "Supabase credentials are not configured in .env.local yet. Please configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, or continue exploring in Sample Preview mode."
+        "Account access is not available yet. You can explore the sample workspace while this is being resolved."
       );
       return;
     }
 
     const supabase = getSupabaseClient();
     if (!supabase) {
-      setError("Supabase client is not available.");
+      setError("Account access is temporarily unavailable. Please try again later.");
       return;
     }
 
@@ -83,9 +85,8 @@ export default function AuthPage() {
         setPreviewMode(false);
         router.push("/applications");
       }
-    } catch (err: any) {
-      console.error("Auth error:", err);
-      setError(err?.message || "Authentication failed. Please check your credentials.");
+    } catch (err: unknown) {
+      setError(accountErrorMessage(err));
     } finally {
       setIsLoading(false);
     }
@@ -182,6 +183,7 @@ export default function AuthPage() {
             <div className="flex border-b border-stone-200">
               <button
                 type="button"
+                disabled={isLoading}
                 onClick={() => {
                   setTab("signin");
                   setError(null);
@@ -197,6 +199,7 @@ export default function AuthPage() {
               </button>
               <button
                 type="button"
+                disabled={isLoading}
                 onClick={() => {
                   setTab("signup");
                   setError(null);
@@ -214,14 +217,14 @@ export default function AuthPage() {
 
             {/* Error & Success Alerts */}
             {error && (
-              <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs flex items-start gap-2">
+              <div role="alert" className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMessage && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs flex items-start gap-2">
+              <div role="status" className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-600 mt-0.5" />
                 <span>{successMessage}</span>
               </div>
@@ -251,6 +254,8 @@ export default function AuthPage() {
                   <input
                     id="auth-email"
                     type="email"
+                    autoComplete="email"
+                    disabled={isLoading}
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -272,8 +277,10 @@ export default function AuthPage() {
                   <input
                     id="auth-password"
                     type="password"
+                    autoComplete={tab === "signup" ? "new-password" : "current-password"}
+                    disabled={isLoading}
                     required
-                    minLength={6}
+                    minLength={tab === "signup" ? 8 : undefined}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
@@ -282,7 +289,7 @@ export default function AuthPage() {
                 </div>
                 {tab === "signup" && (
                   <span className="text-[11px] text-stone-500 mt-1 block">
-                    Use at least 6 characters. Your account contains only applications you add; demo records are not copied.
+                    Use at least 8 characters. Your account contains only applications you add; demo records are not copied.
                   </span>
                 )}
               </div>

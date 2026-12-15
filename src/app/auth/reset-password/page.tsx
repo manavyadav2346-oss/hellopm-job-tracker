@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { accountErrorMessage } from "@/lib/account-errors";
 import { useEffect, useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase/client";
 
@@ -43,15 +44,17 @@ export default function ResetPasswordPage() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setError("");
     if (password.length < 8) { setError("Use at least 8 characters."); return; }
     if (password !== confirmation) { setError("The passwords don’t match. Please enter them again."); return; }
     setBusy(true);
     try {
       const supabase = getSupabaseClient();
-      if (!supabase) throw new Error("Account recovery is currently unavailable.");
+      if (!supabase) { setError("Account recovery is currently unavailable. Please try again later."); return; }
       const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError || !session) { setAccount(null); throw new Error("Your session has expired. Request a new reset link."); }
+      if (sessionError) throw sessionError;
+      if (!session) { setAccount(null); setError("Your session has expired. Request a new reset link."); return; }
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       setPassword("");
@@ -60,7 +63,7 @@ export default function ResetPasswordPage() {
       // Password change succeeded even if the subsequent local sign-out fails.
       await supabase.auth.signOut({ scope: "local" });
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Unable to update your password. Please try again.");
+      setError(accountErrorMessage(error));
     } finally {
       setBusy(false);
     }
