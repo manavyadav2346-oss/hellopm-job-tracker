@@ -6,6 +6,7 @@ import { Application, ApplicationStage, CommunicationState } from "@/types/job";
 import { DataService } from "@/lib/data-service";
 import { useApp } from "@/context/AppContext";
 import { ApplicationFilter } from "@/components/applications/ApplicationFilter";
+import { EmailReminders } from "@/components/applications/EmailReminders";
 import { CsvImport } from "@/components/applications/CsvImport";
 import { ApplicationCard } from "@/components/applications/ApplicationCard";
 import { PlusCircle, Briefcase, AlertCircle, RefreshCw } from "lucide-react";
@@ -119,6 +120,7 @@ export default function ApplicationsPage() {
       </div>
 
       <CsvImport onImported={loadApplications} />
+      <EmailReminders />
 
       {/* Error Banner */}
       {error && (
