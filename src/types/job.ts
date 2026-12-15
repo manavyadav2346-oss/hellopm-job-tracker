@@ -1,3 +1,4 @@
+import type { Preparation } from "@/lib/preparation";
 export type ApplicationStage =
   | "Draft"
   | "Applied"
@@ -83,6 +84,7 @@ export interface Interaction {
 }
 
 export interface Application {
+  preparation?: Preparation | null;
   id: string;
   user_id: string;
   company: string;

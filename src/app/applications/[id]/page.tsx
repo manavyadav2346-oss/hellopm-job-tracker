@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Application, NextAction, InteractionType, ClosedReason, ActionType, CommunicationState } from "@/types/job";
 import { DataService } from "@/lib/data-service";
 import { useApp } from "@/context/AppContext";
+import { PreparationSection } from "@/components/details/PreparationSection";
 import { ApplicationHeader } from "@/components/details/ApplicationHeader";
 import { InteractionTimeline } from "@/components/details/InteractionTimeline";
 import { NextActionSection } from "@/components/details/NextActionSection";
@@ -212,6 +213,11 @@ export default function ApplicationDetailPage() {
         onOpenCloseApp={(reason) => { setCloseReason(reason || "Other"); setIsCloseAppOpen(true); }}
         onDeleteApp={handleDeleteApplication}
       />
+
+      <PreparationSection key={application.id} application={application} onSave={async preparation => {
+        const saved = await DataService.updateApplication(application.id, { preparation }, user?.id || "");
+        setApplication(saved);
+      }} />
 
       {/* Two columns: Next Action (Action view) & Interaction History */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">

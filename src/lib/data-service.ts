@@ -1,3 +1,4 @@
+import { validatePreparation } from "./preparation";
 import {
   Application,
   NextAction,
@@ -232,6 +233,10 @@ export class DataService {
     updates: Partial<Application>,
     userId: string
   ): Promise<Application> {
+    if (updates.preparation) {
+      const invalid = validatePreparation(updates.preparation);
+      if (invalid) throw new Error(invalid);
+    }
     if (updates.application_date || updates.stage) {
       const existing = await this.getApplicationById(id);
       if (!existing) throw new Error("Application not found.");
