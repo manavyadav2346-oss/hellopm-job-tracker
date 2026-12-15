@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { accountErrorMessage } from "@/lib/account-errors";
 import { useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase/client";
 
@@ -12,6 +13,7 @@ export default function ForgotPasswordPage() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setError("");
     setBusy(true);
     try {
@@ -23,7 +25,7 @@ export default function ForgotPasswordPage() {
       if (error) throw error;
       setSent(true);
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Unable to send the email. Please try again.");
+      setError(accountErrorMessage(error));
     } finally {
       setBusy(false);
     }
