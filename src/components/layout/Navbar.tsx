@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import {
   Menu,
+  Mail,
   X,
   AlertCircle,
   RotateCcw,
@@ -26,6 +27,7 @@ export function Navbar() {
     { href: "/", label: "Needs attention", icon: CheckSquare },
     { href: "/applications", label: "Applications", icon: Briefcase },
     { href: "/applications/new", label: "Add application", icon: PlusCircle },
+    { href: "/integrations/gmail", label: "Gmail pilot", icon: Mail },
   ];
 
   return (

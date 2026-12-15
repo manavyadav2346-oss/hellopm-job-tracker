@@ -8,6 +8,7 @@ import { DataService } from "@/lib/data-service";
 import {
   CheckSquare,
   BarChart3,
+  Mail,
   Briefcase,
   PlusCircle,
   Database,
@@ -69,6 +70,7 @@ export function Sidebar() {
       badge: counts.applications > 0 ? counts.applications : undefined,
       badgeColor: "bg-stone-200 text-stone-700",
     },
+    { href: "/integrations/gmail", label: "Gmail pilot", icon: Mail, badge: undefined, badgeColor: "" },
   ];
 
   return (
