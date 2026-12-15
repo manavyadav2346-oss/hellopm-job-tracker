@@ -1,4 +1,5 @@
 "use client";
+import { CalendarExport } from "@/components/common/CalendarExport";
 import { useEffect, useState } from "react";
 import type { Application } from "@/types/job";
 import { emptyPreparation, PREPARATION_TASKS, Preparation, validatePreparation } from "@/lib/preparation";
@@ -26,6 +27,7 @@ export function PreparationSection({ application, onSave }: {
       <p className="text-sm text-stone-600 mt-1">Keep the job description, interview date and preparation together.</p>
     </button>
     <div id="application-preparation" hidden={!open}>
+      {application.preparation?.interviewDate && <div className="mb-5"><CalendarExport entry={{ id: `interview-${application.id}`, title: `Interview: ${application.role} at ${application.company}`, date: application.preparation.interviewDate }} /></div>}
       <form className="space-y-5" onSubmit={async event => {
         event.preventDefault(); if (busy) return;
         const invalid = validatePreparation(draft); if (invalid) { setError(invalid); return; }
@@ -39,7 +41,7 @@ export function PreparationSection({ application, onSave }: {
             <textarea id="prep-jd" rows={5} maxLength={30000} value={draft.jobDescription} onChange={e => change({ jobDescription: e.target.value })} placeholder="Paste the requirements so you can refer to them even if the job post disappears." className={field} /></div>
           <div><label htmlFor="prep-date" className="block text-sm font-medium mb-2">Interview date (optional)</label>
             <input id="prep-date" type="date" value={draft.interviewDate} onChange={e => change({ interviewDate: e.target.value })} className={field} />
-            <p className="text-sm text-stone-500 mt-2">This records a date only. It does not create a reminder or calendar event.</p></div>
+            <p className="text-sm text-stone-500 mt-2">Save the date first, then export it to your calendar below. No automatic reminders are sent.</p></div>
           <div className="space-y-3"><h3 className="font-medium">Preparation checklist</h3>
             <p className="text-sm text-stone-500">Suggested starting points; choose what fits this role. These are separate from Next actions.</p>
             {PREPARATION_TASKS.map(task => <label key={task.id} className="flex gap-3 items-start text-base">

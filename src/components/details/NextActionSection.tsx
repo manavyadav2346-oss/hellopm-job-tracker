@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarExport } from "@/components/common/CalendarExport";
 import React, { useState } from "react";
 import { NextAction, ActionType } from "@/types/job";
 import { DueBadge, ActionTypeBadge } from "@/components/common/Badge";
@@ -125,6 +126,7 @@ export function NextActionSection({
               <h4 className="text-base font-semibold text-stone-900 leading-snug">
                 {activeAction.title}
               </h4>
+              {activeAction.status === "pending" && <CalendarExport entry={{ id: `task-${activeAction.id}`, title: activeAction.title, date: activeAction.due_date }} />}
               {activeAction.notes && (
                 <details className="text-xs text-stone-600">
                   <summary className="cursor-pointer font-medium">Action notes & change history</summary>

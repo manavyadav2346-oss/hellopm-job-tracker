@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarExport } from "@/components/common/CalendarExport";
 import React from "react";
 import Link from "next/link";
 import { NextAction } from "@/types/job";
@@ -59,6 +60,7 @@ export function ActionCard({
           )}
         </div>
 
+        {action.status === "pending" && <CalendarExport entry={{ id: `task-${action.id}`, title: action.title, date: action.due_date }} />}
         {/* Action Buttons */}
         <div className="flex items-center gap-1.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100 flex-shrink-0">
           <button
