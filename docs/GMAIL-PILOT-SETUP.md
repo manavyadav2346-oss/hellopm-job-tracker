@@ -74,3 +74,15 @@ Automated tests cover config/auth/origin gates, encrypted cookie tampering/expir
 ## Before expansion
 
 Keep private while testing. Public Gmail access requires assessing Google's current restricted-scope verification/assessment rules, privacy disclosure, verified domains, deletion/retention controls, and user support. This pilot has no background sync, pagination beyond first twenty, durable distributed rate limiting or long-lived connection storage. Add per-user quotas and audit-safe operational monitoring before opening access beyond a small trusted group. No email sending or autonomous application outcomes are planned here.
+
+## Desktop pilot evidence — 16 December 2026
+
+Founder supplied screenshots showed the invited secondary account connecting, retrieving one fictional email sent from another account, saving a reviewed note to the fictional QA application, and showing that email as Already saved on a later check. The application detail still showed Applied, no pending next action, and the new Email Received history entry. Disconnect returned the Connect Gmail screen and removed results. These are founder-run desktop checks, not independent user validation, a full account-isolation audit or a mobile test. Persistence after a hard refresh and retention after disconnect were not separately confirmed by a supplied screenshot.
+
+## Matching and small-screen refinement
+
+- Hints now explain company, role and exact saved-contact-email evidence. A matching role ranks two applications at the same company, but no application is selected automatically.
+- Ignores role-only matches and employer-name substrings. Legal endings can be normalized; common words/very short names require additional evidence.
+- Recommendation-like subjects carry an explicit caution. Company-only mentions inside these alerts do not generate a suggestion. Users can still review an email and manually pick a record.
+- Twelve synthetic fixture checks exercise direct recruiter messages, ambiguous same-company roles, sender matches, short names, Unicode names, newsletters, lookalike domains and an explicit rejection. Fixtures are fictional; passing them does not establish real-mail matching accuracy.
+- Mobile-oriented controls use at least 44px heights, larger small-screen input text, stacked actions and long-word wrapping. Detailed permission copy is expandable. Actual phone testing is still pending: browser tooling in this session does not expose viewport/device emulation.
